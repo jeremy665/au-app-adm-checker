@@ -1,0 +1,54 @@
+{
+  "name": "au-app-adm-checker",
+  "version": "1.0.0",
+  "description": "Zero-dependency MIT CLI and ES module for Australian Privacy Act 1988 APP 1.7-1.9 Automated Decision-Making (ADM) disclosure checks, OAIC privacy policy clause drafting, CSV registers, and the December 2026 44-policy Australian benchmark study.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "bin": {
+    "au-app-adm-checker": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "types/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "australia",
+    "privacy-act",
+    "app-1-7",
+    "app-1-8",
+    "app-1-9",
+    "oaic",
+    "adm",
+    "automated-decision-making",
+    "ai-governance",
+    "privacy-policy",
+    "compliance",
+    "cli"
+  ],
+  "author": "The AI Consultancy Australia <https://theaiconsultancy.com.au/>",
+  "license": "MIT",
+  "homepage": "https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremy665/au-app-adm-checker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jeremy665/au-app-adm-checker/issues"
+  }
+}

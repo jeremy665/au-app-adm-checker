@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>au-app-adm-checker: Australian Privacy Act 1988 APP 1.7-1.9 ADM Disclosure Checker</title>
+<meta name="description" content="Zero-dependency MIT CLI and ES module for Australian Privacy Act 1988 APP 1.7 to 1.9 Automated Decision-Making disclosure screening, OAIC clause drafting, and CSV governance registers.">
+<link rel="canonical" href="https://jeremy665.github.io/au-app-adm-checker/">
+<style>
+  :root{--bg:#F7F5F0;--card:#FFF;--ink:#131615;--muted:#4B524F;--accent:#0F4C3A;--warn:#B44C1E;--line:#DDD7CA}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}
+  .wrap{max-width:940px;margin:0 auto;padding:40px 22px 68px}
+  .kicker{font:600 12px/1.2 ui-monospace,monospace;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin:0 0 10px}
+  h1{margin:0 0 14px;font-size:32px;line-height:1.15;letter-spacing:-0.02em}
+  .lead{margin:0 0 24px;color:var(--muted);font-size:17px;max-width:74ch}
+  .card{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:22px 24px;margin-bottom:20px}
+  h2{margin:0 0 12px;font-size:20px}
+  pre{background:#181C1A;color:#F3F5F4;padding:14px 16px;border-radius:6px;overflow:auto;font:13.5px/1.5 ui-monospace,monospace;white-space:pre-wrap}
+  a{color:var(--accent);font-weight:600}
+  ul{margin:0;padding-left:20px;display:grid;gap:8px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{font:600 12px/1.3 ui-monospace,monospace;text-transform:uppercase;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px}
+  label{display:block;font:600 12px/1.3 ui-monospace,monospace;color:var(--muted);margin-bottom:4px}
+  input,select{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:4px;font:14px/1.3 system-ui,sans-serif;background:#FFF}
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:10px 0 14px}
+  .checks label{display:flex;align-items:flex-start;gap:8px;font:14px/1.4 system-ui,sans-serif;color:var(--ink);margin:0;cursor:pointer}
+  .checks input{width:auto;margin-top:3px}
+  .out{background:#F2EFE8;border-left:3px solid var(--accent);padding:12px 14px;border-radius:4px;font:14px/1.5 ui-monospace,monospace;margin-bottom:12px}
+  .draft{background:#FAF9F6;border:1px solid var(--line);padding:12px 14px;border-radius:4px;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">MIT OPEN SOURCE · ZERO RUNTIME DEPENDENCIES · PRIVACY ACT 1988 (CTH)</p>
+  <h1>au-app-adm-checker</h1>
+  <p class="lead">Zero-dependency CLI and ES module for deterministic Australian Privacy Act 1988 <strong>APP 1.7 to 1.9</strong> Automated Decision-Making (ADM) disclosure screening, APP 1.8 privacy policy clause drafting, and CSV governance registers. Built to match the interactive browser checker and 44-policy December 2026 study at <a href="https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/">theaiconsultancy.com.au</a>.</p>
+
+  <section class="card">
+    <h2>Quick browser test: Australian APP 1.7-1.9 ADM disclosure check</h2>
+    <div class="grid">
+      <div>
+        <label for="entity">APP Entity Coverage</label>
+        <select id="entity">
+          <option value="over_3m">Private business &gt; A$3M turnover (APP entity)</option>
+          <option value="health_provider">Health / NDIS / medical provider (any turnover)</option>
+          <option value="credit_or_govt">Credit reporting / Commonwealth contractor</option>
+          <option value="small_exempt">Under A$3M turnover (small business exemption)</option>
+        </select>
+      </div>
+      <div>
+        <label for="role">Computer Program Role</label>
+        <select id="role">
+          <option value="substantial">Substantially assists human decision (scoring / screening)</option>
+          <option value="sole">Makes decision solely without human intervention</option>
+          <option value="admin_only">Internal drafting / admin only (zero decision influence)</option>
+        </select>
+      </div>
+      <div>
+        <label for="pii">Uses Personal Information?</label>
+        <select id="pii">
+          <option value="yes">Yes (applicant, customer, patient, or employee data)</option>
+          <option value="no">No (anonymised / non-personal operational telemetry only)</option>
+        </select>
+      </div>
+      <div>
+        <label for="org">Organisation Name</label>
+        <input id="org" value="Southern Cross Logistics Pty Ltd">
+      </div>
+    </div>
+    <div class="checks" id="areas">
+      <label><input type="checkbox" value="hiring" checked> Hiring, CV screening, or staff scoring</label>
+      <label><input type="checkbox" value="credit_pricing"> Credit limits, underwriting, or dynamic pricing</label>
+      <label><input type="checkbox" value="eligibility" checked> Service eligibility, claims triage, or approvals</label>
+      <label><input type="checkbox" value="account_risk"> Fraud flagging or account suspension</label>
+      <label><input type="checkbox" value="health_intake"> Clinical intake triage or NDIS prioritisation</label>
+    </div>
+    <div id="verdict-out" class="out">APP 1.7 to 1.9 disclosure likely required (human-assisted ADM)</div>
+    <div id="draft-out" class="draft"></div>
+    <p style="margin:12px 0 0;font-size:14px;color:var(--muted)">For full CSV register download, OAIC checklist mapping, and the complete 44-policy December 2026 sector study, open <a href="https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/">the full Australian APP 1.7-1.9 ADM Compliance Checker</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Run immediately with npx</h2>
+    <pre>npx au-app-adm-checker --entity over_3m --role substantial --areas hiring,eligibility --org "Acme Pty Ltd"
+npx au-app-adm-checker --entity health_provider --role sole --areas health_intake --csv &gt; adm-register.csv
+npx au-app-adm-checker --study --json</pre>
+    <p>Add <code>--clause</code> to output only the APP 1.8(a)-(c) drafting block for legal review.</p>
+  </section>
+
+  <section class="card">
+    <h2>13 December 2026 Australian Privacy Policy Study (44 readable policies)</h2>
+    <table>
+      <thead>
+        <tr><th>Sector</th><th>Readable</th><th>ADM Clause</th><th>Adoption</th><th>AI Without ADM</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Finance &amp; Banking</td><td>9</td><td>9</td><td>100%</td><td>0</td></tr>
+        <tr><td>Telco &amp; Utilities</td><td>6</td><td>4</td><td>67%</td><td>0</td></tr>
+        <tr><td>Health &amp; Insurance</td><td>7</td><td>4</td><td>57%</td><td>0</td></tr>
+        <tr><td>Tech, HR &amp; Marketplaces</td><td>13</td><td>7</td><td>54%</td><td>3</td></tr>
+        <tr><td>Retail &amp; Transport</td><td>8</td><td>3</td><td>38%</td><td>1</td></tr>
+        <tr><td>Resources &amp; Industrial</td><td>1</td><td>0</td><td>0%</td><td>0</td></tr>
+        <tr><td><strong>Total Audited (70 checked, 44 readable)</strong></td><td><strong>44</strong></td><td><strong>27</strong></td><td><strong>61%</strong></td><td><strong>4</strong></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Links and Mirrors</h2>
+    <ul>
+      <li>Full interactive checker &amp; 13 Dec 2026 AU study: <a href="https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/">Australian Privacy Act APP 1.7-1.9 ADM Compliance Checker</a></li>
+      <li>Australian AI governance &amp; APP 8 architecture: <a href="https://theaiconsultancy.com.au/ai-governance-australia/">AI Governance Australia (Privacy Act, ZDR &amp; Human Review)</a></li>
+      <li>Publisher &amp; Australian AI Consultancy hub: <a href="https://theaiconsultancy.com.au/">theaiconsultancy.com.au</a></li>
+      <li>npm package &amp; CDN mirrors: <a href="https://www.npmjs.com/package/au-app-adm-checker">npmjs.com/package/au-app-adm-checker</a> | <a href="https://www.jsdelivr.com/package/npm/au-app-adm-checker">jsDelivr</a> | <a href="https://unpkg.com/au-app-adm-checker/">unpkg</a> | <a href="https://security.snyk.io/package/npm/au-app-adm-checker">Snyk</a></li>
+      <li>GitHub repository &amp; companion open-source releases: <a href="https://github.com/jeremy665/au-app-adm-checker">github.com/jeremy665/au-app-adm-checker</a> | <a href="https://jeremy665.github.io/au-gst-invoice-validator/">au-gst-invoice-validator</a> | <a href="https://jeremy665.github.io/au-smb-ai-automation-benchmark-2026/">AU SMB AI Automation Benchmark 2026</a></li>
+    </ul>
+  </section>
+</main>
+<script>
+(function(){
+  var AREAS=[
+    {id:'hiring',dataKinds:'employment applications, resumes, work history, qualifications, and assessment scores',sole:'automated rejection or shortlisting of job applicants against role threshold rules',assisted:'automated candidate ranking, keyword scoring, or interview prioritisation reviewed by hiring staff'},
+    {id:'credit_pricing',dataKinds:'financial history, credit records, transaction profiles, claims history, and risk attributes',sole:'automated approval, decline, or limit setting for credit, trade accounts, or quotes',assisted:'automated risk scoring, pricing bands, or underwriting triage reviewed by an officer'},
+    {id:'eligibility',dataKinds:'identity details, eligibility evidence, application forms, and account history',sole:'automated approval or refusal of service access, claims, or programme eligibility',assisted:'automated eligibility pre-checks and exception routing supporting human case assessors'},
+    {id:'account_risk',dataKinds:'account activity logs, device/session signals, payment behaviour, and identity checks',sole:'automated account holds, transaction blocks, or service restrictions',assisted:'automated anomaly alerts and risk scores escalated to compliance or operations staff'},
+    {id:'health_intake',dataKinds:'referral records, health or NDIS plan details, and appointment urgency indicators',sole:'automated intake queue placement or referral routing rules',assisted:'automated extraction of referral urgency and missing documents reviewed by clinicians'}
+  ];
+  var el=function(id){return document.getElementById(id);};
+  function run(){
+    var entity=el('entity').value;
+    var role=el('role').value;
+    var pii=el('pii').value;
+    var org=(el('org').value||'').trim().slice(0,80)||'[Your Organisation Name]';
+    var checked=[].slice.call(document.querySelectorAll('#areas input:checked')).map(function(i){return i.value;});
+    var active=AREAS.filter(function(a){return checked.indexOf(a.id)!==-1;});
+    if(!active.length) active=[AREAS[0]];
+    var verdict='APP 1.7 to 1.9 disclosure likely required';
+    var status='LIKELY REQUIRED';
+    if(entity==='small_exempt'){status='EXEMPT CHECK';verdict='Small business exemption may apply (verify health/credit/Commonwealth exceptions)';}
+    else if(pii==='no'){status='UNLIKELY';verdict='APP 1.7 unlikely to trigger (no personal information used)';}
+    else if(role==='admin_only'){status='EDGE CASE';verdict='Internal admin workflow: confirm zero decision influence';}
+    else if(role==='substantial'){verdict='APP 1.7 to 1.9 disclosure likely required (human-assisted ADM)';}
+    el('verdict-out').textContent='['+status+'] '+verdict+' | Areas: '+active.length;
+    var dk=active.map(function(a){return a.dataKinds;}).join('; ');
+    var s2=role==='sole'?'Decisions made solely by computer programs may include: '+active.map(function(a){return a.sole;}).join('; ')+'.':'We do not currently rely on computer programs to make decisions with a significant effect on individuals solely without human review.';
+    var s3=role==='admin_only'?'We currently limit automated tools to internal administrative drafting and non-decision workflows.':'Decisions where a computer program performs an action substantially and directly related to making the decision (with human review) may include: '+active.map(function(a){return a.assisted;}).join('; ')+'.';
+    el('draft-out').textContent='Automated decision-making (APP 1.7 to 1.9 Disclosure Draft for '+org+')\n\n1. Kinds of personal information used (APP 1.8(a)): '+dk+'.\n2. Decisions made solely by computer programs (APP 1.8(b)): '+s2+'\n3. Decisions substantially assisted by computer programs (APP 1.8(c)): '+s3+'\n\nOperational template only, not legal advice.';
+  }
+  ['entity','role','pii','org'].forEach(function(id){el(id).addEventListener('input',run);el(id).addEventListener('change',run);});
+  el('areas').addEventListener('change',run);
+  run();
+})();
+</script>
+</body>
+</html>
