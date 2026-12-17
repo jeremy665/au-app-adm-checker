@@ -15,3 +15,11 @@ npx au-app-adm-checker --entity over_3m --role substantial --areas hiring,eligib
 npx au-app-adm-checker --entity health_provider --role sole --areas health_intake --csv > adm-register.csv
 npx au-app-adm-checker --study
 ```
+
+## 17 December 2026 Australian Governance & Open Data Release
+
+- [Free Streamable HTTP MCP Server & Public JSON API (/mcp-server/)](https://theaiconsultancy.com.au/mcp-server/) - zero-auth read-only Australian compliance endpoint (`POST https://theaiconsultancy.com.au/api/mcp`) and public `/api/v1/*` JSON routes.
+- [Australian Workplace AI Policy & Decision Register Generator (/workplace-ai-policy-template-australia/)](https://theaiconsultancy.com.au/workplace-ai-policy-template-australia/) - browser-local editable policy (.md/.txt/print), formula-safe AI Decision Register (.csv), and separate APP 1.7-1.9 public disclosure draft.
+- [Open Australian AI Datasets Catalog (/datasets/)](https://theaiconsultancy.com.au/datasets/) - 7 static CSV/JSON benchmark datasets with SHA-256 checksums under CC BY 4.0.
+- [AI Consulting Sydney & NSW Practice (/ai-consulting-sydney/)](https://theaiconsultancy.com.au/ai-consulting-sydney/) - senior Australian AI workflow engineering & governance delivery.
+- [Machine-Readable Full Reference (llms-full.txt)](https://theaiconsultancy.com.au/llms-full.txt)
